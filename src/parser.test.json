@@ -1,0 +1,846 @@
+{
+  "declarations": [
+    {
+      "kind": "ImportDecl",
+      "elements": [
+        "math_add",
+        "Option"
+      ],
+      "modulePath": "./math"
+    },
+    {
+      "kind": "FfiDecl",
+      "isExport": false,
+      "name": "ffi_msgbox",
+      "params": [
+        {
+          "name": "text",
+          "type": {
+            "kind": "StringType"
+          }
+        }
+      ],
+      "retType": {
+        "kind": "UnitType"
+      },
+      "ahkName": "ffi_msgbox"
+    },
+    {
+      "kind": "FfiDecl",
+      "isExport": true,
+      "name": "ffi_map_create",
+      "params": [],
+      "retType": {
+        "kind": "MapType",
+        "keyType": {
+          "kind": "StringType"
+        },
+        "valueType": {
+          "kind": "IntType"
+        }
+      },
+      "ahkName": "ffi_map_create"
+    },
+    {
+      "kind": "AdtDecl",
+      "isExport": true,
+      "name": "Result",
+      "variants": [
+        {
+          "name": "Ok",
+          "payloadType": {
+            "kind": "IntType"
+          }
+        },
+        {
+          "name": "Err",
+          "payloadType": {
+            "kind": "StringType"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "AdtDecl",
+      "isExport": false,
+      "name": "MouseEvent",
+      "variants": [
+        {
+          "name": "Click",
+          "payloadType": {
+            "kind": "TupleType",
+            "elementTypes": [
+              {
+                "kind": "IntType"
+              },
+              {
+                "kind": "IntType"
+              }
+            ]
+          }
+        },
+        {
+          "name": "RClick",
+          "payloadType": null
+        }
+      ]
+    },
+    {
+      "kind": "TypeAlias",
+      "isExport": true,
+      "name": "AppEff",
+      "effects": [
+        "Window",
+        "State"
+      ]
+    },
+    {
+      "kind": "EffectDecl",
+      "isExport": false,
+      "name": "State",
+      "operations": [
+        {
+          "name": "get",
+          "params": [],
+          "retType": {
+            "kind": "IntType"
+          }
+        },
+        {
+          "name": "set",
+          "params": [
+            {
+              "name": "v",
+              "type": {
+                "kind": "IntType"
+              }
+            }
+          ],
+          "retType": {
+            "kind": "UnitType"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "EffectDecl",
+      "isExport": false,
+      "name": "Window",
+      "operations": [
+        {
+          "name": "wait_active",
+          "params": [
+            {
+              "name": "title",
+              "type": {
+                "kind": "StringType"
+              }
+            }
+          ],
+          "retType": {
+            "kind": "UnitType"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "HandlerDecl",
+      "isExport": false,
+      "name": "MyStateHandler",
+      "handler": {
+        "effectName": "State",
+        "cases": [
+          {
+            "op": "get",
+            "params": [],
+            "k": "k",
+            "body": {
+              "statements": [
+                {
+                  "kind": "ExprStmt",
+                  "expr": {
+                    "kind": "Call",
+                    "target": {
+                      "kind": "Identifier",
+                      "name": "k"
+                    },
+                    "args": [
+                      {
+                        "kind": "IntLit",
+                        "value": 100
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "op": "set",
+            "params": [
+              "v"
+            ],
+            "k": "k",
+            "body": {
+              "statements": [
+                {
+                  "kind": "ExprStmt",
+                  "expr": {
+                    "kind": "Call",
+                    "target": {
+                      "kind": "Identifier",
+                      "name": "k"
+                    },
+                    "args": [
+                      {
+                        "kind": "Identifier",
+                        "name": "unit"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "FnDecl",
+      "isExport": true,
+      "name": "process_event",
+      "params": [
+        {
+          "name": "e",
+          "type": {
+            "kind": "CustomType",
+            "name": "MouseEvent"
+          }
+        }
+      ],
+      "effects": [
+        "State"
+      ],
+      "retType": {
+        "kind": "IntType"
+      },
+      "body": {
+        "statements": [
+          {
+            "kind": "Let",
+            "name": {
+              "kind": "PatId",
+              "name": "res"
+            },
+            "typeAnnot": null,
+            "init": {
+              "kind": "Match",
+              "target": {
+                "kind": "Identifier",
+                "name": "e"
+              },
+              "cases": [
+                {
+                  "pattern": {
+                    "kind": "PatConstructor",
+                    "name": "Click",
+                    "payload": {
+                      "kind": "PatTuple",
+                      "elements": [
+                        {
+                          "kind": "PatId",
+                          "name": "x"
+                        },
+                        {
+                          "kind": "PatId",
+                          "name": "y"
+                        }
+                      ]
+                    }
+                  },
+                  "guard": {
+                    "kind": "BinaryOp",
+                    "op": ">",
+                    "left": {
+                      "kind": "Identifier",
+                      "name": "x"
+                    },
+                    "right": {
+                      "kind": "IntLit",
+                      "value": 0
+                    }
+                  },
+                  "body": {
+                    "kind": "BinaryOp",
+                    "op": "+",
+                    "left": {
+                      "kind": "Identifier",
+                      "name": "x"
+                    },
+                    "right": {
+                      "kind": "Identifier",
+                      "name": "y"
+                    }
+                  }
+                },
+                {
+                  "pattern": {
+                    "kind": "PatConstructor",
+                    "name": "Click",
+                    "payload": {
+                      "kind": "PatTuple",
+                      "elements": [
+                        {
+                          "kind": "PatId",
+                          "name": "x"
+                        },
+                        {
+                          "kind": "PatId",
+                          "name": "y"
+                        }
+                      ]
+                    }
+                  },
+                  "guard": null,
+                  "body": {
+                    "kind": "IntLit",
+                    "value": 0
+                  }
+                },
+                {
+                  "pattern": {
+                    "kind": "PatConstructor",
+                    "name": "RClick",
+                    "payload": null
+                  },
+                  "guard": null,
+                  "body": {
+                    "kind": "UnaryOp",
+                    "op": "-",
+                    "expr": {
+                      "kind": "IntLit",
+                      "value": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "kind": "ExprStmt",
+            "expr": {
+              "kind": "Identifier",
+              "name": "res"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "FnDecl",
+      "isExport": false,
+      "name": "main",
+      "params": [],
+      "effects": [],
+      "retType": {
+        "kind": "UnitType"
+      },
+      "body": {
+        "statements": [
+          {
+            "kind": "Let",
+            "name": {
+              "kind": "PatId",
+              "name": "t"
+            },
+            "typeAnnot": {
+              "kind": "TupleType",
+              "elementTypes": [
+                {
+                  "kind": "IntType"
+                },
+                {
+                  "kind": "StringType"
+                }
+              ]
+            },
+            "init": {
+              "kind": "TupleLit",
+              "elements": [
+                {
+                  "kind": "IntLit",
+                  "value": 404
+                },
+                {
+                  "kind": "StringLit",
+                  "value": "Not Found"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Let",
+            "name": {
+              "kind": "PatTuple",
+              "elements": [
+                {
+                  "kind": "PatId",
+                  "name": "status"
+                },
+                {
+                  "kind": "PatId",
+                  "name": "msg"
+                }
+              ]
+            },
+            "typeAnnot": null,
+            "init": {
+              "kind": "Identifier",
+              "name": "t"
+            }
+          },
+          {
+            "kind": "Let",
+            "name": {
+              "kind": "PatId",
+              "name": "code"
+            },
+            "typeAnnot": {
+              "kind": "IntType"
+            },
+            "init": {
+              "kind": "RecordAccess",
+              "record": {
+                "kind": "Identifier",
+                "name": "t"
+              },
+              "field": "0"
+            }
+          },
+          {
+            "kind": "Let",
+            "name": {
+              "kind": "PatId",
+              "name": "arr"
+            },
+            "typeAnnot": {
+              "kind": "ArrayType",
+              "elementType": {
+                "kind": "IntType"
+              }
+            },
+            "init": {
+              "kind": "ArrayLit",
+              "elements": [
+                {
+                  "kind": "IntLit",
+                  "value": 1
+                },
+                {
+                  "kind": "IntLit",
+                  "value": 2
+                },
+                {
+                  "kind": "IntLit",
+                  "value": 3
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Let",
+            "name": {
+              "kind": "PatId",
+              "name": "user"
+            },
+            "typeAnnot": {
+              "kind": "RecordType",
+              "fields": [
+                {
+                  "name": "name",
+                  "type": {
+                    "kind": "StringType"
+                  }
+                },
+                {
+                  "name": "age",
+                  "type": {
+                    "kind": "IntType"
+                  }
+                }
+              ]
+            },
+            "init": {
+              "kind": "RecordLit",
+              "fields": [
+                {
+                  "name": "name",
+                  "value": {
+                    "kind": "StringLit",
+                    "value": "Alice"
+                  }
+                },
+                {
+                  "name": "age",
+                  "value": {
+                    "kind": "IntLit",
+                    "value": 20
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Let",
+            "name": {
+              "kind": "PatId",
+              "name": "dict"
+            },
+            "typeAnnot": {
+              "kind": "MapType",
+              "keyType": {
+                "kind": "StringType"
+              },
+              "valueType": {
+                "kind": "IntType"
+              }
+            },
+            "init": {
+              "kind": "Call",
+              "target": {
+                "kind": "Identifier",
+                "name": "ffi_map_create"
+              },
+              "args": []
+            }
+          },
+          {
+            "kind": "Var",
+            "name": "counter",
+            "typeAnnot": null,
+            "init": {
+              "kind": "IntLit",
+              "value": 0
+            }
+          },
+          {
+            "kind": "Let",
+            "name": {
+              "kind": "PatId",
+              "name": "add_func"
+            },
+            "typeAnnot": null,
+            "init": {
+              "kind": "Closure",
+              "params": [
+                {
+                  "name": "a",
+                  "type": {
+                    "kind": "IntType"
+                  }
+                },
+                {
+                  "name": "b",
+                  "type": {
+                    "kind": "IntType"
+                  }
+                }
+              ],
+              "body": {
+                "kind": "BinaryOp",
+                "op": "+",
+                "left": {
+                  "kind": "Identifier",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "Identifier",
+                  "name": "b"
+                }
+              }
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Identifier",
+              "name": "counter"
+            },
+            "value": {
+              "kind": "BinaryOp",
+              "op": "+",
+              "left": {
+                "kind": "Identifier",
+                "name": "counter"
+              },
+              "right": {
+                "kind": "IntLit",
+                "value": 1
+              }
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "ArrayAccess",
+              "array": {
+                "kind": "Identifier",
+                "name": "arr"
+              },
+              "index": {
+                "kind": "IntLit",
+                "value": 0
+              }
+            },
+            "value": {
+              "kind": "IntLit",
+              "value": 10
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "RecordAccess",
+              "record": {
+                "kind": "Identifier",
+                "name": "user"
+              },
+              "field": "age"
+            },
+            "value": {
+              "kind": "IntLit",
+              "value": 21
+            }
+          },
+          {
+            "kind": "Let",
+            "name": {
+              "kind": "PatId",
+              "name": "limit"
+            },
+            "typeAnnot": null,
+            "init": {
+              "kind": "If",
+              "condition": {
+                "kind": "BinaryOp",
+                "op": ">",
+                "left": {
+                  "kind": "Identifier",
+                  "name": "counter"
+                },
+                "right": {
+                  "kind": "IntLit",
+                  "value": 10
+                }
+              },
+              "thenBlock": {
+                "statements": [
+                  {
+                    "kind": "ExprStmt",
+                    "expr": {
+                      "kind": "IntLit",
+                      "value": 10
+                    }
+                  }
+                ]
+              },
+              "elseBlock": {
+                "statements": [
+                  {
+                    "kind": "ExprStmt",
+                    "expr": {
+                      "kind": "Identifier",
+                      "name": "counter"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "kind": "While",
+            "condition": {
+              "kind": "BinaryOp",
+              "op": "<",
+              "left": {
+                "kind": "Identifier",
+                "name": "counter"
+              },
+              "right": {
+                "kind": "IntLit",
+                "value": 5
+              }
+            },
+            "body": {
+              "statements": [
+                {
+                  "kind": "ExprStmt",
+                  "expr": {
+                    "kind": "Use",
+                    "effect": "State",
+                    "op": "set",
+                    "args": [
+                      {
+                        "kind": "Identifier",
+                        "name": "counter"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "Assign",
+                  "target": {
+                    "kind": "Identifier",
+                    "name": "counter"
+                  },
+                  "value": {
+                    "kind": "BinaryOp",
+                    "op": "+",
+                    "left": {
+                      "kind": "Identifier",
+                      "name": "counter"
+                    },
+                    "right": {
+                      "kind": "IntLit",
+                      "value": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "kind": "ExprStmt",
+            "expr": {
+              "kind": "With",
+              "handler": {
+                "kind": "Identifier",
+                "name": "MyStateHandler"
+              },
+              "body": {
+                "statements": [
+                  {
+                    "kind": "Let",
+                    "name": {
+                      "kind": "PatId",
+                      "name": "current"
+                    },
+                    "typeAnnot": null,
+                    "init": {
+                      "kind": "Use",
+                      "effect": "State",
+                      "op": "get",
+                      "args": []
+                    }
+                  },
+                  {
+                    "kind": "ExprStmt",
+                    "expr": {
+                      "kind": "Use",
+                      "effect": "State",
+                      "op": "set",
+                      "args": [
+                        {
+                          "kind": "BinaryOp",
+                          "op": "+",
+                          "left": {
+                            "kind": "Identifier",
+                            "name": "current"
+                          },
+                          "right": {
+                            "kind": "IntLit",
+                            "value": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "kind": "ExprStmt",
+            "expr": {
+              "kind": "With",
+              "handler": {
+                "effectName": "Window",
+                "cases": [
+                  {
+                    "op": "wait_active",
+                    "params": [
+                      "title"
+                    ],
+                    "k": "k",
+                    "body": {
+                      "statements": [
+                        {
+                          "kind": "ExprStmt",
+                          "expr": {
+                            "kind": "Call",
+                            "target": {
+                              "kind": "Identifier",
+                              "name": "ffi_msgbox"
+                            },
+                            "args": [
+                              {
+                                "kind": "BinaryOp",
+                                "op": "+",
+                                "left": {
+                                  "kind": "StringLit",
+                                  "value": "Waiting for "
+                                },
+                                "right": {
+                                  "kind": "Identifier",
+                                  "name": "title"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "ExprStmt",
+                          "expr": {
+                            "kind": "Call",
+                            "target": {
+                              "kind": "Identifier",
+                              "name": "k"
+                            },
+                            "args": [
+                              {
+                                "kind": "Identifier",
+                                "name": "unit"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "body": {
+                "statements": [
+                  {
+                    "kind": "ExprStmt",
+                    "expr": {
+                      "kind": "Use",
+                      "effect": "Window",
+                      "op": "wait_active",
+                      "args": [
+                        {
+                          "kind": "StringLit",
+                          "value": "My App"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

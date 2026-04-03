@@ -1,0 +1,122 @@
+[
+  {
+    "type": "Keyword",
+    "value": "fn",
+    "line": 2,
+    "col": 1
+  },
+  {
+    "type": "LowerId",
+    "value": "main",
+    "line": 2,
+    "col": 4
+  },
+  {
+    "type": "Punctuation",
+    "value": "(",
+    "line": 2,
+    "col": 8
+  },
+  {
+    "type": "Punctuation",
+    "value": ")",
+    "line": 2,
+    "col": 9
+  },
+  {
+    "type": "Operator",
+    "value": "->",
+    "line": 2,
+    "col": 11
+  },
+  {
+    "type": "LowerId",
+    "value": "unit",
+    "line": 2,
+    "col": 14
+  },
+  {
+    "type": "Punctuation",
+    "value": "{",
+    "line": 2,
+    "col": 19
+  },
+  {
+    "type": "Keyword",
+    "value": "let",
+    "line": 3,
+    "col": 5
+  },
+  {
+    "type": "LowerId",
+    "value": "x",
+    "line": 3,
+    "col": 9
+  },
+  {
+    "type": "Operator",
+    "value": ":=",
+    "line": 3,
+    "col": 11
+  },
+  {
+    "type": "Number",
+    "value": "10",
+    "line": 3,
+    "col": 14
+  },
+  {
+    "type": "Keyword",
+    "value": "use",
+    "line": 4,
+    "col": 5
+  },
+  {
+    "type": "UpperId",
+    "value": "State",
+    "line": 4,
+    "col": 9
+  },
+  {
+    "type": "Operator",
+    "value": ".",
+    "line": 4,
+    "col": 14
+  },
+  {
+    "type": "LowerId",
+    "value": "set",
+    "line": 4,
+    "col": 15
+  },
+  {
+    "type": "Punctuation",
+    "value": "(",
+    "line": 4,
+    "col": 18
+  },
+  {
+    "type": "LowerId",
+    "value": "x",
+    "line": 4,
+    "col": 19
+  },
+  {
+    "type": "Punctuation",
+    "value": ")",
+    "line": 4,
+    "col": 20
+  },
+  {
+    "type": "Punctuation",
+    "value": "}",
+    "line": 5,
+    "col": 1
+  },
+  {
+    "type": "EOF",
+    "value": "",
+    "line": 5,
+    "col": 2
+  }
+]

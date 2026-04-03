@@ -1,0 +1,62 @@
+// ==========================================
+// TypeHotkey: Notepad Automation Example
+// ==========================================
+
+// --- 1. AHK組み込み関数のインポート ---
+// AHKv2は大文字小文字を区別しないため、小文字で定義すればAHKの組み込み関数を直接叩けます
+ffi fn run(cmd: string) -> unit
+ffi fn winwaitactive(title: string) -> unit
+ffi fn send(keys: string) -> unit
+
+// --- 2. エフェクト定義 ---
+// OSへの副作用（ウィンドウ操作、キー入力）を型として定義します
+eff Window {
+    open(cmd: string): unit,
+    wait(title: string): unit
+}
+
+eff Keyboard {
+    type_text(keys: string): unit
+}
+
+export type AppEff = <Window, Keyboard>
+
+// --- 3. ハンドラ定義 ---
+// エフェクトが呼び出されたときの「実際のOSの挙動」を実装します
+let NativeWindowHandler = handler Window {
+    | open(cmd, k) -> {
+        run(cmd)
+        k(unit)
+    }
+    | wait(title, k) -> {
+        winwaitactive(title)
+        k(unit)
+    }
+}
+
+let NativeKeyboardHandler = handler Keyboard {
+    | type_text(keys, k) -> {
+        send(keys)
+        k(unit)
+    }
+}
+
+// --- 4. メインロジック ---
+fn main() -> <AppEff> unit {
+    // ハンドラを適用して副作用を許可する
+    with NativeWindowHandler {
+        with NativeKeyboardHandler {
+            
+            // メモ帳を起動
+            use Window.open("notepad.exe")
+            
+            // メモ帳がアクティブになるまで待機 (言語問わず動作する ahk_exe 指定)
+            use Window.wait("ahk_exe notepad.exe")
+            
+            // キーストロークを送信
+            use Keyboard.type_text("Hello from TypeHotkey!{Enter}")
+            use Keyboard.type_text("This RPA script is strongly typed and safely compiled.")
+            
+        }
+    }
+}
